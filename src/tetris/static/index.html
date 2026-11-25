@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e14">
+  <meta name="description" content="클래식한 블록 퍼즐, 테트리스 게임">
+  <title>블록 낙하 — Tetris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="블록 낙하 홈">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>BLOCK<span class="brand-light">/</span>FALL</span>
+      </a>
+      <div class="top-note"><span class="live-dot"></span> 클래식 아케이드 모드</div>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">PUZZLE NO. 001 <span></span> INFINITE FLOW</div>
+      <h1 id="page-title">한 줄씩, <em>완벽하게.</em></h1>
+      <p>블록을 쌓고, 줄을 지우고, 새로운 기록에 도전하세요.</p>
+    </section>
+
+    <section class="game-layout" aria-label="테트리스 게임">
+      <aside class="side-column left-column">
+        <div class="panel next-panel">
+          <div class="panel-label"><span>UP NEXT</span><span class="tiny-index">01</span></div>
+          <div id="next-piece" class="next-grid" aria-label="다음 블록 미리보기"></div>
+          <p class="muted-copy">다음 블록</p>
+        </div>
+        <div class="panel score-panel">
+          <div class="panel-label"><span>YOUR SCORE</span><span class="status-icon">↗</span></div>
+          <div class="metric" id="score">000000</div>
+          <div class="metric-caption">현재 점수</div>
+          <div class="panel-divider"></div>
+          <div class="panel-label best-label"><span>PERSONAL BEST</span><span class="best-star">✦</span></div>
+          <div class="best-score" id="best-score">000000</div>
+        </div>
+      </aside>
+
+      <div class="board-column">
+        <div class="board-heading">
+          <span class="board-tag"><span class="live-dot"></span> LIVE BOARD</span>
+          <span class="board-size">10 × 20</span>
+        </div>
+        <div class="board-frame">
+          <div id="game-board" class="game-board" role="grid" aria-label="테트리스 게임 보드 10열 20행"></div>
+          <div id="game-overlay" class="game-overlay">
+            <div class="overlay-card">
+              <div id="overlay-symbol" class="overlay-symbol">▶</div>
+              <div id="overlay-kicker" class="overlay-kicker">READY WHEN YOU ARE</div>
+              <h2 id="overlay-title">시작해 볼까요?</h2>
+              <p id="overlay-copy">첫 블록이 기다리고 있어요.</p>
+              <button id="overlay-start" class="overlay-start" type="button">게임 시작 <span>→</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="board-footer"><span><i class="footer-dot"></i> 자동 저장 없음 · 기록은 이 기기에 저장됩니다</span><span>v1.0</span></div>
+      </div>
+
+      <aside class="side-column right-column">
+        <div class="panel level-panel">
+          <div class="panel-label"><span>LEVEL</span><span class="level-spark">✳</span></div>
+          <div class="level-number" id="level">01</div>
+          <div class="level-track"><span id="level-progress"></span></div>
+          <div class="level-hint"><span>다음 레벨까지</span><strong id="lines-left">10줄</strong></div>
+        </div>
+        <div class="controls-panel">
+          <div class="panel-label"><span>조작 방법</span><span class="tiny-index">KEYS</span></div>
+          <div class="key-row"><span class="keycap">←</span><span class="keycap">→</span><span>이동</span></div>
+          <div class="key-row"><span class="keycap">↑</span><span class="keycap">Z</span><span>회전</span></div>
+          <div class="key-row"><span class="keycap wide">SPACE</span><span>즉시 낙하</span></div>
+          <div class="key-row"><span class="keycap">↓</span><span>빠르게 낙하</span></div>
+          <div class="key-row"><span class="keycap">P</span><span>일시정지</span></div>
+        </div>
+        <div class="action-buttons">
+          <button id="start-button" class="primary-button" type="button"><span class="button-icon">▶</span><span id="start-label">게임 시작</span></button>
+          <button id="restart-button" class="secondary-button" type="button"><span class="button-icon">↻</span> 다시 시작</button>
+        </div>
+      </aside>
+    </section>
+    <footer class="page-footer"><span>작은 움직임이 큰 한 줄을 만듭니다.</span><span>MADE FOR THE MOMENT <b>✦</b></span></footer>
+  </main>
+</body>
+</html>
