@@ -32,3 +32,19 @@ def test_stylesheet_is_served():
 
     assert response.status_code == 200
     assert ".game-board" in response.text
+
+
+def test_stylesheet_uses_pastel_pink_and_purple_theme():
+    response = asyncio.run(request("/static/theme.css"))
+
+    assert "--bg:#fff5fa" in response.text
+    assert "--panel:#fffafd" in response.text
+    assert ".block-T{--block-color:#c6a2e4}" in response.text
+
+
+def test_game_buttons_use_rounded_pill_design():
+    response = asyncio.run(request("/static/theme.css"))
+
+    assert ".primary-button,.secondary-button{border-radius:999px" in response.text
+    assert ".overlay-start {" in response.text
+    assert "border-radius:999px" in response.text
